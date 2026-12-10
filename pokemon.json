@@ -2151,6 +2151,29 @@
             "gen": 8,
             "variant": "hisui",
             "gender_ratio": "3m-1f"
+         },
+         {
+            "links": {
+               "bulbapedia": "https://bulbapedia.bulbagarden.net/wiki/Arcanine_(Pok%C3%A9mon)",
+               "pokepedia": "https://www.pokepedia.fr/Arcanin_de_Hisui"
+            },
+            "names": {
+               "en": "Lord of the Isles",
+               "fr": "Roi de l'Île"
+            },
+            "types": [
+               "fire",
+               "rock"
+            ],
+            "gen": 8,
+            "variant": "hisui-noble",
+            "gender_ratio": "only-m",
+            "derives": {
+               "from": [
+                  "hisui"
+               ],
+               "battle_only": false
+            }
          }
       ],
       "number": 59
@@ -3449,6 +3472,29 @@
             "gen": 8,
             "variant": "hisui",
             "gender_ratio": "ungendered"
+         },
+         {
+            "links": {
+               "bulbapedia": "https://bulbapedia.bulbagarden.net/wiki/Electrode_(Pok%C3%A9mon)",
+               "pokepedia": "https://www.pokepedia.fr/%C3%89lectrode_de_Hisui"
+            },
+            "names": {
+               "en": "Lord of the Hollow",
+               "fr": "Roi des Grottes"
+            },
+            "types": [
+               "electric",
+               "grass"
+            ],
+            "gen": 8,
+            "variant": "hisui-noble",
+            "gender_ratio": "ungendered",
+            "derives": {
+               "from": [
+                  "hisui"
+               ],
+               "battle_only": false
+            }
          }
       ],
       "number": 101
@@ -16448,6 +16494,29 @@
             "gen": 8,
             "variant": "hisui",
             "gender_ratio": "only-f"
+         },
+         {
+            "links": {
+               "bulbapedia": "https://bulbapedia.bulbagarden.net/wiki/Lilligant_(Pok%C3%A9mon)",
+               "pokepedia": "https://www.pokepedia.fr/Fragilady_de_Hisui"
+            },
+            "names": {
+               "en": "Lady of the Ridge",
+               "fr": "Reine du Col"
+            },
+            "types": [
+               "grass",
+               "fighting"
+            ],
+            "gen": 8,
+            "variant": "hisui-noble",
+            "gender_ratio": "only-f",
+            "derives": {
+               "from": [
+                  "hisui"
+               ],
+               "battle_only": false
+            }
          }
       ],
       "number": 549
@@ -21995,6 +22064,29 @@
             "gen": 8,
             "variant": "hisui",
             "gender_ratio": "1m-1f"
+         },
+         {
+            "links": {
+               "bulbapedia": "https://bulbapedia.bulbagarden.net/wiki/Avalugg_(Pok%C3%A9mon)",
+               "pokepedia": "https://www.pokepedia.fr/S%C3%A9racrawl_de_Hisui"
+            },
+            "names": {
+               "en": "Lord of the Tundra",
+               "fr": "Roi des Plaines Enneigées"
+            },
+            "types": [
+               "ice",
+               "rock"
+            ],
+            "gen": 8,
+            "variant": "hisui-noble",
+            "gender_ratio": "only-m",
+            "derives": {
+               "from": [
+                  "hisui"
+               ],
+               "battle_only": false
+            }
          }
       ],
       "number": 713
@@ -29056,6 +29148,29 @@
             "gen": 8,
             "variant": null,
             "gender_ratio": "1m-1f"
+         },
+         {
+            "links": {
+               "bulbapedia": "https://bulbapedia.bulbagarden.net/wiki/Kleavor_(Pok%C3%A9mon)",
+               "pokepedia": "https://www.pokepedia.fr/Hach%C3%A9cateur"
+            },
+            "names": {
+               "en": "Lord of the Woods",
+               "fr": "Roi de la Forêt"
+            },
+            "types": [
+               "bug",
+               "rock"
+            ],
+            "gen": 8,
+            "variant": "noble",
+            "gender_ratio": "only-m",
+            "derives": {
+               "from": [
+                  null
+               ],
+               "battle_only": false
+            }
          }
       ],
       "number": 900
