@@ -1105,6 +1105,22 @@
             "gen": 8,
             "variant": "cap-world",
             "gender_ratio": "1m-1f"
+         },
+         {
+            "links": {
+               "bulbapedia": "https://bulbapedia.bulbagarden.net/wiki/Peakychu",
+               "pokepedia": "https://www.pokepedia.fr/Pikachu_%C3%A0_Casquette"
+            },
+            "names": {
+               "en": "Peakychu",
+               "fr": "Pikapâle"
+            },
+            "types": [
+               "electric"
+            ],
+            "gen": 9,
+            "variant": "pokopia-pale",
+            "gender_ratio": "only-f"
          }
       ],
       "number": 25
@@ -4725,6 +4741,22 @@
          },
          {
             "links": {
+               "bulbapedia": "https://bulbapedia.bulbagarden.net/wiki/Mosslax",
+               "pokepedia": "https://www.pokepedia.fr/Ronflex"
+            },
+            "names": {
+               "en": "Mosslax",
+               "fr": "Ronflex Moussu"
+            },
+            "types": [
+               "normal"
+            ],
+            "gen": 9,
+            "variant": "pokopia-mossy",
+            "gender_ratio": "7m-1f"
+         },
+         {
+            "links": {
                "bulbapedia": "https://bulbapedia.bulbagarden.net/wiki/Snorlax_(Pok%C3%A9mon)",
                "pokepedia": "https://www.pokepedia.fr/Ronflex_Gigamax"
             },
@@ -7659,6 +7691,22 @@
             "gen": 2,
             "variant": null,
             "gender_ratio": "1m-1f"
+         },
+         {
+            "links": {
+               "bulbapedia": "https://bulbapedia.bulbagarden.net/wiki/Smearguru",
+               "pokepedia": "https://www.pokepedia.fr/Queulorior"
+            },
+            "names": {
+               "en": "Smearguru",
+               "fr": "Maître Queulorior"
+            },
+            "types": [
+               "normal"
+            ],
+            "gen": 9,
+            "variant": "pokopia-decorator",
+            "gender_ratio": "only-m"
          }
       ],
       "number": 235
@@ -13842,6 +13890,22 @@
             "gen": 4,
             "variant": null,
             "gender_ratio": "1m-1f"
+         },
+         {
+            "links": {
+               "bulbapedia": "https://bulbapedia.bulbagarden.net/wiki/Professor_Tangrowth",
+               "pokepedia": "https://www.pokepedia.fr/Bouldeneu"
+            },
+            "names": {
+               "en": "Professor Tangrowth",
+               "fr": "Professeur Bouldeneu"
+            },
+            "types": [
+               "grass"
+            ],
+            "gen": 9,
+            "variant": "pokopia-professor",
+            "gender_ratio": "only-m"
          }
       ],
       "number": 465
@@ -14306,6 +14370,28 @@
             ],
             "gen": 4,
             "variant": "mow",
+            "derives": {
+               "from": [
+                  null
+               ],
+               "battle_only": false
+            }
+         },
+         {
+            "links": {
+               "bulbapedia": "https://bulbapedia.bulbagarden.net/wiki/DJ_Rotom",
+               "pokepedia": "https://www.pokepedia.fr/Motisma"
+            },
+            "names": {
+               "en": "DJ Rotom",
+               "fr": "DJ Motisma"
+            },
+            "types": [
+               "electric",
+               "normal"
+            ],
+            "gen": 9,
+            "variant": "pokopia-stereo",
             "derives": {
                "from": [
                   null
@@ -25589,6 +25675,22 @@
             "gen": 8,
             "variant": null,
             "gender_ratio": "1m-1f"
+         },
+         {
+            "links": {
+               "bulbapedia": "https://bulbapedia.bulbagarden.net/wiki/Chef_Dente",
+               "pokepedia": "https://www.pokepedia.fr/Rongrigou"
+            },
+            "names": {
+               "en": "Chef Dente",
+               "fr": "Rongragoût"
+            },
+            "types": [
+               "normal"
+            ],
+            "gen": 9,
+            "variant": "pokopia-cook",
+            "gender_ratio": "only-f"
          }
       ],
       "number": 820
@@ -30649,6 +30751,23 @@
             ],
             "gen": 9,
             "variant": null,
+            "gender_ratio": "only-f"
+         },
+         {
+            "links": {
+               "bulbapedia": "https://bulbapedia.bulbagarden.net/wiki/Tinkmaster",
+               "pokepedia": "https://www.pokepedia.fr/Forgelina"
+            },
+            "names": {
+               "en": "Tinkmaster",
+               "fr": "Cheffelina"
+            },
+            "types": [
+               "fairy",
+               "steel"
+            ],
+            "gen": 9,
+            "variant": "pokopia-supervisor",
             "gender_ratio": "only-f"
          }
       ],
