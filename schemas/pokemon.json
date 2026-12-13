@@ -147,10 +147,7 @@
         "variant_id": {
             "anyOf": [
                 { "type": "null" },
-                {
-                    "type": "string",
-                    "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$"
-                }
+                { "$ref": "./common/slug.json" }
             ]
         }
     }

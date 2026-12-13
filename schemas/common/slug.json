@@ -1,0 +1,8 @@
+{
+    "$id": "schema://pokemon-icons.db/schemas/common/slug.json",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Slug",
+    "description": "Text identifier in kebab-case derived from a human-readable property of the resource it refers to",
+    "type": "string",
+    "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+}
