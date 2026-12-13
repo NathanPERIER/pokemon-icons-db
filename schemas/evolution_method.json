@@ -1,0 +1,643 @@
+{
+    "$id": "schema://pokemon-icons.db/schemas/evolution_method.json",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Evolution method",
+    "anyOf": [
+        { "$ref": "#/$defs/simultaneous_conditions" },
+        {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/simultaneous_conditions"
+            },
+            "minItems": 2
+        }
+    ],
+    "$defs": {
+        "simultaneous_conditions": {
+            "description": "One or several condition(s) that must be verified simultaneously",
+            "anyOf": [
+                { "$ref": "#/$defs/simple_evolution_condition" },
+                {
+                    "type": "object",
+                    "properties": {
+                        "all": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/$defs/simple_evolution_condition"
+                            },
+                            "minItems": 2
+                        }
+                    },
+                    "required": ["all"],
+                    "additionalProperties": false
+                }
+            ]
+        },
+        "simple_evolution_condition": {
+            "description": "Unitary evolution condition, potentially negated",
+            "anyOf": [
+                {
+                    "$ref": "#/$defs/non_negatible_base_evolution_condition"
+                },
+                {
+                    "$ref": "#/$defs/negatible_base_evolution_condition"
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "not": {
+                            "$ref": "#/$defs/negatible_base_evolution_condition"
+                        }
+                    },
+                    "required": ["not"],
+                    "additionalProperties": false
+                }
+            ]
+        },
+        "non_negatible_base_evolution_condition": {
+            "description": "Unitary evolution condition that cannot be negated",
+            "anyOf": [
+                {
+                    "description": "Pokémon reaches a given level",
+                    "type": "object",
+                    "properties": {
+                        "condition": {
+                            "const": "reach_level"
+                        },
+                        "min_level": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 100
+                        }
+                    },
+                    "required": ["condition"],
+                    "additionalProperties": false
+                },
+                {
+                    "description": "Pokémon gains a level",
+                    "type": "object",
+                    "properties": {
+                        "condition": {
+                            "const": "level_up"
+                        }
+                    },
+                    "required": ["condition"],
+                    "additionalProperties": false
+                },
+                {
+                    "description": "Valid only until a specific game",
+                    "type": "object",
+                    "properties": {
+                        "condition": {
+                            "const": "until_games"
+                        },
+                        "games": {
+                            "$ref": "./common/slug.json"
+                        }
+                    },
+                    "required": ["condition", "games"],
+                    "additionalProperties": false
+                },
+                {
+                    "description": "Valid only since a specific game",
+                    "type": "object",
+                    "properties": {
+                        "condition": {
+                            "const": "since_games"
+                        },
+                        "games": {
+                            "$ref": "./common/slug.json"
+                        }
+                    },
+                    "required": ["condition", "games"],
+                    "additionalProperties": false
+                },
+                {
+                    "description": "Use a given item on a Pokémon",
+                    "type": "object",
+                    "properties": {
+                        "condition": {
+                            "const": "use_item"
+                        },
+                        "item": {
+                            "$ref": "./common/slug.json"
+                        }
+                    },
+                    "required": ["condition", "item"],
+                    "additionalProperties": false
+                },
+                {
+                    "description": "Collect a given item",
+                    "type": "object",
+                    "properties": {
+                        "condition": {
+                            "const": "collect_item"
+                        },
+                        "item": {
+                            "$ref": "./common/slug.json"
+                        },
+                        "min_count": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    },
+                    "required": ["condition", "item", "min_count"],
+                    "additionalProperties": false
+                },
+                {
+                    "description": "Have a Pokémon hold a given item",
+                    "type": "object",
+                    "properties": {
+                        "condition": {
+                            "const": "hold_item"
+                        },
+                        "item": {
+                            "$ref": "./common/slug.json"
+                        }
+                    },
+                    "required": ["condition", "item"],
+                    "additionalProperties": false
+                },
+                {
+                    "description": "Have a given Pokémon in the team",
+                    "type": "object",
+                    "properties": {
+                        "condition": {
+                            "const": "pokemon_in_team"
+                        },
+                        "group": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    },
+                    "required": ["condition", "group"],
+                    "additionalProperties": false
+                },
+                {
+                    "description": "Have a Pokémon of a given type in the team",
+                    "type": "object",
+                    "properties": {
+                        "condition": {
+                            "const": "pokemon_of_type_in_team"
+                        },
+                        "type": {
+                            "$ref": "./common/type.json"
+                        }
+                    },
+                    "required": ["condition", "type"],
+                    "additionalProperties": false
+                },
+                {
+                    "description": "Trade the Pokémon with another trainer",
+                    "type": "object",
+                    "properties": {
+                        "condition": {
+                            "const": "trade"
+                        },
+                        "traded_group": {
+                            "anyOf": [
+                                { "type": "null" },
+                                {
+                                    "type": "integer",
+                                    "minimum": 1
+                                }
+                            ],
+                            "default": null
+                        }
+                    },
+                    "required": ["condition"],
+                    "additionalProperties": false
+                },
+                {
+                    "description": "Only for a Pokémon of a given gender",
+                    "type": "object",
+                    "properties": {
+                        "condition": {
+                            "const": "gender"
+                        },
+                        "gender": {
+                            "type": "string",
+                            "enum": [
+                                "male",
+                                "female"
+                            ]
+                        }
+                    },
+                    "required": ["condition", "day_time_period"],
+                    "additionalProperties": false
+                },
+                {
+                    "description": "Pokémon reaches a given contest condition level",
+                    "type": "object",
+                    "properties": {
+                        "condition": {
+                            "const": "reach_contest_condition_level"
+                        },
+                        "contest_condition": {
+                            "type": "string",
+                            "enum": [
+                                "coolness",
+                                "beauty",
+                                "cuteness",
+                                "cleverness",
+                                "toughness"
+                            ]
+                        },
+                        "min_level": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 255
+                        }
+                    },
+                    "required": ["condition", "contest_condition", "min_level"],
+                    "additionalProperties": false
+                },
+                {
+                    "description": "Reach a given level of friendship with the Pokémon",
+                    "type": "object",
+                    "properties": {
+                        "condition": {
+                            "const": "friendship"
+                        },
+                        "min_level": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 255
+                        }
+                    },
+                    "required": ["condition", "min_level"],
+                    "additionalProperties": false
+                },
+                {
+                    "description": "Only during a given time period of the day",
+                    "type": "object",
+                    "properties": {
+                        "condition": {
+                            "const": "day_time_period"
+                        },
+                        "day_time_period": {
+                            "$ref": "#/$defs/day_time_period"
+                        }
+                    },
+                    "required": ["condition", "day_time_period"],
+                    "additionalProperties": false
+                },
+                {
+                    "description": "Only under a given weather condition",
+                    "type": "object",
+                    "properties": {
+                        "condition": {
+                            "const": "overworld_weather"
+                        },
+                        "weather": {
+                            "$ref": "#/$defs/strict_number_comparison"
+                        }
+                    },
+                    "required": ["condition", "weather"],
+                    "additionalProperties": false
+                },
+                {
+                    "description": "Only in a special in-game location",
+                    "type": "object",
+                    "properties": {
+                        "condition": {
+                            "const": "in_special_location"
+                        },
+                        "location": {
+                            "type": "string",
+                            "enum": [
+                                "special_magnetic_field",
+                                "stone_crypt"
+                            ]
+                        }
+                    },
+                    "required": ["condition", "location"],
+                    "additionalProperties": false
+                },
+                {
+                    "description": "Compares the attack and defense stats",
+                    "type": "object",
+                    "properties": {
+                        "condition": {
+                            "const": "compare_attack_defense"
+                        },
+                        "comparison": {
+                            "$ref": "#/$defs/strict_number_comparison"
+                        }
+                    },
+                    "required": ["condition", "comparison"],
+                    "additionalProperties": false
+                },
+                {
+                    "description": "Health bar lowered by a given amount",
+                    "type": "object",
+                    "properties": {
+                        "condition": {
+                            "const": "take_damage"
+                        },
+                        "min_damage": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    },
+                    "required": ["condition", "min_damage"],
+                    "additionalProperties": false
+                },
+                {
+                    "description": "Take a given total amount of recoil damage",
+                    "type": "object",
+                    "properties": {
+                        "condition": {
+                            "const": "recoil_damage_without_ko"
+                        },
+                        "total_damage": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    },
+                    "required": ["condition", "total_damage"],
+                    "additionalProperties": false
+                },
+                {
+                    "description": "Land hits on targets with a given move",
+                    "type": "object",
+                    "properties": {
+                        "condition": {
+                            "const": "hit_targets_with_move"
+                        },
+                        "move": {
+                            "$ref": "./common/slug.json"
+                        },
+                        "min_times": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    },
+                    "required": ["condition", "move", "min_times"],
+                    "additionalProperties": false
+                },
+                {
+                    "description": "Use a given mastered move (game mechanic exclusive to PLA)",
+                    "type": "object",
+                    "properties": {
+                        "condition": {
+                            "const": "recoil_damage_without_ko"
+                        },
+                        "style": {
+                            "type": "string",
+                            "enum": [
+                                "agile",
+                                "strong"
+                            ]
+                        },
+                        "move": {
+                            "$ref": "./common/slug.json"
+                        },
+                        "min_times": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    },
+                    "required": ["condition", "style", "move", "min_times"],
+                    "additionalProperties": false
+                },
+                {
+                    "description": "Defeat enemies of a given group holding a specific item",
+                    "type": "object",
+                    "properties": {
+                        "condition": {
+                            "const": "defeat_enemy_holding_item"
+                        },
+                        "group": {
+                            "type": "integer",
+                            "minimum": 1
+                        },
+                        "item": {
+                            "$ref": "./common/slug.json"
+                        },
+                        "min_times": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    },
+                    "required": ["condition", "group", "item", "min_times"],
+                    "additionalProperties": false
+                },
+                {
+                    "description": "Walk a given number of steps alongside the trainer",
+                    "type": "object",
+                    "properties": {
+                        "condition": {
+                            "const": "walk_outside_pokeball"
+                        },
+                        "min_steps": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    },
+                    "required": ["condition", "min_steps"],
+                    "additionalProperties": false
+                },
+                {
+                    "description": "The player spins around",
+                    "type": "object",
+                    "properties": {
+                        "condition": {
+                            "const": "spin"
+                        },
+                        "direction": {
+                            "type": "string",
+                            "enum": [
+                                "clockwise",
+                                "anti-clockwise"
+                            ]
+                        },
+                        "min_duration_seconds": {
+                            "anyOf": [
+                                { "type": "null" },
+                                {
+                                    "type": "integer",
+                                    "minimum": 1
+                                }
+                            ],
+                            "default": null
+                        },
+                        "max_duration_seconds": {
+                            "anyOf": [
+                                { "type": "null" },
+                                {
+                                    "type": "integer",
+                                    "minimum": 1
+                                }
+                            ],
+                            "default": null
+                        }
+                    },
+                    "required": ["condition", "direction"],
+                    "additionalProperties": false
+                },
+                {
+                    "description": "Pokémon is a side-product of the evolution of the base form to another Pokémon (with at least one empty team slot and one Pokéball in the inventory)",
+                    "type": "object",
+                    "properties": {
+                        "condition": {
+                            "const": "moulting"
+                        },
+                        "when_evolving_to": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    },
+                    "required": ["condition", "when_evolving_to"],
+                    "additionalProperties": false
+                },
+                {
+                    "description": "Hold the game console upside-down",
+                    "type": "object",
+                    "properties": {
+                        "condition": {
+                            "const": "upside_down"
+                        }
+                    },
+                    "required": ["condition"],
+                    "additionalProperties": false
+                },
+                {
+                    "description": "Only available for some personality values (random number tied to a Pokémon)",
+                    "type": "object",
+                    "properties": {
+                        "condition": {
+                            "const": "personality_value"
+                        }
+                    },
+                    "required": ["condition"],
+                    "additionalProperties": false
+                }
+            ]
+        },
+        "negatible_base_evolution_condition": {
+            "description": "Unitary evolution condition that can be negated",
+            "anyOf": [
+                {
+                    "description": "Only in a specific game",
+                    "type": "object",
+                    "properties": {
+                        "condition": {
+                            "const": "in_game"
+                        },
+                        "game": {
+                            "$ref": "./common/slug.json"
+                        }
+                    },
+                    "required": ["condition", "game"],
+                    "additionalProperties": false
+                },
+                {
+                    "description": "Only in a specific region",
+                    "type": "object",
+                    "properties": {
+                        "condition": {
+                            "const": "in_region"
+                        },
+                        "region": {
+                            "$ref": "#/$defs/region"
+                        }
+                    },
+                    "required": ["condition", "game"],
+                    "additionalProperties": false
+                },
+                {
+                    "description": "Pokémon knows a given move",
+                    "type": "object",
+                    "properties": {
+                        "condition": {
+                            "const": "know_move"
+                        },
+                        "move": {
+                            "$ref": "./common/slug.json"
+                        }
+                    },
+                    "required": ["condition", "type"],
+                    "additionalProperties": false
+                },
+                {
+                    "description": "Pokémon knows any move of a given type",
+                    "type": "object",
+                    "properties": {
+                        "condition": {
+                            "const": "know_move_of_type"
+                        },
+                        "type": {
+                            "$ref": "./common/type.json"
+                        }
+                    },
+                    "required": ["condition", "type"],
+                    "additionalProperties": false
+                },
+                {
+                    "description": "Pokémon has a given talent",
+                    "type": "object",
+                    "properties": {
+                        "condition": {
+                            "const": "has_talent"
+                        },
+                        "talent": {
+                            "$ref": "./common/slug.json"
+                        }
+                    },
+                    "required": ["condition", "talent"],
+                    "additionalProperties": false
+                }
+            ]
+        },
+        "day_time_period": {
+            "description": "Time of the day in game",
+            "type": "string",
+            "enum": [
+                "morning",
+                "day",
+                "evening",
+                "night"
+            ]
+        },
+        "strict_number_comparison": {
+            "type": "string",
+            "enum": [
+                "greater",
+                "smaller",
+                "equal"
+            ]
+        },
+        "weather_condition": {
+            "type": "string",
+            "enum": [
+                "sun",
+                "clouds",
+                "rain",
+                "snow",
+                "hail",
+                "diamond_dust",
+                "sandstorm",
+                "thunderstorm",
+                "harsh_sunlight",
+                "fog"
+            ]
+        },
+        "region": {
+            "type": "string",
+            "enum": [
+                "kanto",
+                "johto",
+                "hoenn",
+                "sinnoh",
+                "unovs",
+                "kalos",
+                "alola",
+                "galar",
+                "paldea",
+                "kitakami",
+                "hisui"
+            ]
+        }
+    }
+}

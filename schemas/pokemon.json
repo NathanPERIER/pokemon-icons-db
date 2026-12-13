@@ -94,6 +94,29 @@
                     ],
                     "default": null
                 },
+                "evolved": {
+                    "description": "Describes how this form is evolved, if present",
+                    "type": "object",
+                    "properties": {
+                        "from_variants": {
+                            "description": "The non-default variant(s) required to evolve in this form",
+                            "type": "array",
+                            "items": {
+                                "$ref": "./common/slug.json"
+                            },
+                            "uniqueItems": true
+                        },
+                        "method": {
+                            "description": "The evolution method(s) or null if the form cannot be obtained through evolution",
+                            "anyOf": [
+                                { "type": "null" },
+                                { "$ref": "./evolution_method.json" }
+                            ]
+                        }
+                    },
+                    "required": ["method"],
+                    "additionalProperties": false
+                },
                 "derives": {
                     "description": "Indicates that the current form derives from other forms of the same Pokémon, if present",
                     "anyOf": [
