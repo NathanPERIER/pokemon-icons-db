@@ -3656,7 +3656,21 @@
             ],
             "gen": 1,
             "variant": null,
-            "gender_ratio": "only-m"
+            "gender_ratio": "only-m",
+            "evolved": {
+               "method": {
+                  "all": [
+                     {
+                        "condition": "reach_level",
+                        "min_level": 20
+                     },
+                     {
+                        "condition": "compare_attack_defense",
+                        "comparison": "greater"
+                     }
+                  ]
+               }
+            }
          }
       ],
       "number": 106
@@ -3678,7 +3692,21 @@
             ],
             "gen": 1,
             "variant": null,
-            "gender_ratio": "only-m"
+            "gender_ratio": "only-m",
+            "evolved": {
+               "method": {
+                  "all": [
+                     {
+                        "condition": "reach_level",
+                        "min_level": 20
+                     },
+                     {
+                        "condition": "compare_attack_defense",
+                        "comparison": "smaller"
+                     }
+                  ]
+               }
+            }
          }
       ],
       "number": 107
@@ -7750,7 +7778,21 @@
             ],
             "gen": 2,
             "variant": null,
-            "gender_ratio": "only-m"
+            "gender_ratio": "only-m",
+            "evolved": {
+               "method": {
+                  "all": [
+                     {
+                        "condition": "reach_level",
+                        "min_level": 20
+                     },
+                     {
+                        "condition": "compare_attack_defense",
+                        "comparison": "equal"
+                     }
+                  ]
+               }
+            }
          }
       ],
       "number": 237
@@ -8499,7 +8541,20 @@
             ],
             "gen": 3,
             "variant": null,
-            "gender_ratio": "1m-1f"
+            "gender_ratio": "1m-1f",
+            "evolved": {
+               "method": {
+                  "all": [
+                     {
+                        "condition": "reach_level",
+                        "min_level": 7
+                     },
+                     {
+                        "condition": "personality_value"
+                     }
+                  ]
+               }
+            }
          }
       ],
       "number": 265
@@ -8521,7 +8576,20 @@
             ],
             "gen": 3,
             "variant": null,
-            "gender_ratio": "1m-1f"
+            "gender_ratio": "1m-1f",
+            "evolved": {
+               "method": {
+                  "all": [
+                     {
+                        "condition": "reach_level",
+                        "min_level": 7
+                     },
+                     {
+                        "condition": "personality_value"
+                     }
+                  ]
+               }
+            }
          }
       ],
       "number": 266
@@ -9135,7 +9203,13 @@
             ],
             "gen": 3,
             "variant": null,
-            "gender_ratio": "ungendered"
+            "gender_ratio": "ungendered",
+            "evolved": {
+               "method": {
+                  "condition": "moulting",
+                  "when_evolving_to": 291
+               }
+            }
          }
       ],
       "number": 292
@@ -21310,7 +21384,20 @@
             ],
             "gen": 6,
             "variant": null,
-            "gender_ratio": "1m-1f"
+            "gender_ratio": "1m-1f",
+            "evolved": {
+               "method": {
+                  "all": [
+                     {
+                        "condition": "reach_level",
+                        "min_level": 30
+                     },
+                     {
+                        "condition": "upside_down"
+                     }
+                  ]
+               }
+            }
          },
          {
             "links": {
@@ -31919,7 +32006,25 @@
                "chest",
                "roaming"
             ],
-            "gender_ratio": "ungendered"
+            "gender_ratio": "ungendered",
+            "evolved": {
+               "from_variants": [
+                  "chest",
+                  "roaming"
+               ],
+               "method": {
+                  "all": [
+                     {
+                        "condition": "collect_item",
+                        "item": "gimmighoul-coin",
+                        "min_count": 999
+                     },
+                     {
+                        "condition": "level_up"
+                     }
+                  ]
+               }
+            }
          }
       ],
       "number": 1000
