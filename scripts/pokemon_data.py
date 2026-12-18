@@ -22,14 +22,14 @@ schemas_base_path = 'schemas'
 schemas_base_uri = 'schema://pokemon-icons.db/'
 @lru_cache(maxsize=20)
 def retrieve_schema(uri: str):
+    # This works because we use relative paths for references'
+    if not uri.startswith('schema://'):
+        path = os.path.relpath(uri, '.')
+        schema_path = os.path.join(schemas_base_path, path)
+        return Resource.from_contents(load_json(schema_path))
     # This is probably obsolete
     if uri.startswith(schemas_base_uri):
         schema_path = uri[len(schemas_base_uri):]
-        return Resource.from_contents(load_json(schema_path))
-    # This works because we only load schemas in '<root>/schemas/common'
-    if uri.startswith('./'):
-        filename = os.path.basename(uri)
-        schema_path = os.path.join(schemas_base_path, 'common', filename)
         return Resource.from_contents(load_json(schema_path))
     raise NoSuchResource(ref=uri)
 
